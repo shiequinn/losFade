@@ -1,0 +1,259 @@
+*{
+margin:0;
+padding:0;
+box-sizing: border-box;
+color:antiquewhite;
+font-family: "Bebas Neue", sans-serif;
+font-weight: 800;
+font-style: normal;
+
+
+
+ 
+
+}
+html,body{
+  height: auto;
+  min-height: 100vh; 
+  margin: 0;
+  padding: 0; 
+  overflow-x: hidden;
+ 
+
+}
+/* Large desktops */
+@media (min-width: 1200px) {
+  body {
+    font-size: 18px;
+  }
+}
+/* Small desktops / landscape tablets */
+@media (min-width: 1024px) {
+  body {
+    font-size: 16px;
+  }
+}
+/* for tablet devices*/
+@media (max-width: 768px) {
+    body {
+        font-size: 16px;
+        margin: 0;
+    }
+
+}
+/* Extra large phones */
+@media (max-width: 480px) {
+    body {
+        font-size: 15px;
+        /* Adjust for larger phones */
+        overflow-x: hidden;
+        margin: 0;
+    }
+}
+/* Large phones */
+@media (max-width: 425px) {
+    body {
+        font-size: 15px;
+        /* Default font size */
+        overflow-x: hidden;
+        margin: 0;
+    }
+}
+/* Medium phones */
+@media (max-width: 375px) {
+    body {
+        font-size: 14px;
+        /* Slightly larger font for better readability */
+        overflow-x: hidden;
+        margin: 0;
+
+    }
+}
+
+.frontpage{
+    display: flex;
+    background-color: rgb(67, 65, 65);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.frontpageNavigation-container{ 
+    width:40%;
+    height:100%;
+    display: flex;
+    flex-direction:column;
+    padding:20px;
+    margin-top:50px;
+    border-radius: 20px;
+    background-color:rgb(54, 53, 53);  
+    border: 5px solid rgb(54, 53, 53);
+    
+    
+   
+}
+.toplinkButton{
+    width:100%;
+    height:100%;
+    padding:10px;
+    gap:20px;
+    display: flex;
+    justify-content: space-between;
+    align-items:center;
+    text-align: center;
+
+  
+   
+}
+.toplinkButton i{
+    width:40px;
+    height:40px;
+    font-size: 16px;
+    justify-content:space-between;
+    align-items:center;
+    text-align: center;
+    background-color: rgb(26, 24, 24);
+    border-radius: 30%;
+    padding:10px;
+    border: 1px solid rgb(93, 89, 89);
+   
+  
+}
+.profile{
+    width:100%;
+    height:100%;
+    justify-content: center;
+}
+.profile-container{
+    width:100%;
+    height:100%;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding:10px;
+
+
+}
+
+.profile h1{
+    font-weight:bolder;
+    font-size:28px;
+    margin-top:10px;
+}
+.profile img{
+    width:100px;
+    height:100px;
+    border-radius: 50%;
+    justify-content: center;
+}
+.social-icons{
+    width:100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    outline: none;
+}
+.social-icons a{
+    width: 50px;
+    height:50px;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+    padding:10px;
+    font-size: 25px;
+    text-decoration: none;
+}
+
+.homepage-link{
+    width:100%;
+    height:100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+   
+  
+  
+}
+.logo img{
+    width:100%;
+    height:230px;
+    display: flex;
+    justify-content: center;    
+    align-items: center;
+}
+.logo img:hover{
+   border-width: 5px 5px 5px 5px;
+   border-style: solid;
+   border-color: rgb(113, 111, 111);
+   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.services-booking{
+    width:100%;
+    height:100%;
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    text-align: center;
+    padding:10px;
+    gap:10px;
+    margin-top:5px;
+    border: 1px solid rgb(66, 64, 64);
+}
+.services-booking:hover{
+    background-color: rgb(91, 89, 89);
+}
+.contact-me{
+    
+    width:100%;
+    height:100%;
+    display: flex;
+    justify-content:space-between;
+    align-items: center;
+    text-align: center;
+    padding:10px;
+    gap:10px;
+    margin-top:5px;
+    border: 1px solid rgb(66, 64, 64);
+}
+.contact-me:hover{
+    background-color: rgb(91, 89, 89);
+}
+.services-booking h3,
+.contact-me h3{
+    font-size: 18px;
+    font-weight: bolder;
+    text-align: center;
+}
+.contact-me a,
+.services-booking a{
+    width:40px;
+    height:40px;
+    font-size: 16px;
+    justify-content:space-between;
+    align-items:center;
+    text-align: center;
+    background-color: rgb(26, 24, 24);
+    border-radius: 30%;
+    padding:10px;
+    margin-bottom: 5px;
+    border: 1px solid rgb(93, 89, 89);
+}
+.contact-me i{
+    transform: rotate(-30deg);
+}
+.vertical-dots i{
+    transform: rotate(90deg);
+}
+
+
+
+
+
+

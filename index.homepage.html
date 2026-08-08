@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="stylesheet" href="css/homepage.css">
+    <link rel="preload" href="https://code.tidio.co/widget-v4/fonts/mulish_SGhgqk3wotYKNnBQ.woff2" as="font"
+    type="font/woff2" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+
+    <title>Best Barber Shop in the City</title>
+</head>
+<body>
+    <header class="navigation">
+    <div class="navigation-container">
+        <div class="logo">
+        <img src="images/imageLogo.jpg" alt="business logo">
+      </div>
+      <div class="nav-container">
+        <nav>
+            <ul class="nav-menu">
+            <li class="nav-item"><a href="index.homepage.html">Home</a></li>
+            <li class="nav-item"><a href="index.gallery.html">Gallery</a></li>
+            <li class="nav-item"><a href="index.barbers.html">Barbers</a></li>
+            <li class="nav-item"><a href="index.services.html">Services</a></li>
+            <li class="nav-item"><a href="index.contact.html">Contact</a></li>
+            </ul>
+        <div class="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+        </nav>
+      </div>
+        <div class="page-content" id="content">
+       </div>
+    </div>
+    </header>
+
+   <div class="time-annoucement" data-text="We are open from 10 AM to 10 PM. Book now for an appointment!">
+       <p>
+    We are open from 10 AM to 10 PM. what are you waiting for? Book now for an appointment! 
+       </p>
+   </div>
+
+     <div class="slide-photo">
+   <div class="slide-photo-container">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide"><img src="images/photo1.jpg" alt="slide 1"></div>
+                <div class="swiper-slide"><img src="images/photo2.jpg" alt="slide 2"></div>
+                <div class="swiper-slide"><img src="images/photo3.jpg" alt="slide 3"></div>
+                <div class="swiper-slide"><img src="images/photo4.jpg" alt="slide 4"></div>
+                <div class="swiper-slide"><img src="images/photo5.jpg" alt="slide 5"></div>
+                <div class="swiper-slide"><img src="images/photo6.jpg" alt="slide 6"></div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+   </div>
+
+
+ <div class="review">
+     <div class="review-container">
+     <div class="title-review">
+    <h2>What Our Customers Say</h2>
+    </div>
+    <div class="review-card" id="review-cards">
+      <!-- Existing reviews will be inserted here by JavaScript -->
+    </div>
+
+<div class="reviewForm-container">
+<form id="reviewForm">
+  <h2>Leave a Review</h2>
+  <label for="name">Name:</label>
+  <input type="text" id="name" required />
+
+  <label for="email">Email:</label>
+  <input type="email" id="email" required />
+
+  <label for="reviewText">Review:</label>
+  <textarea id="reviewText" required></textarea>
+
+ <div id="star-rating">
+<div class="review-stars"></div>
+  <label for="rating">Rating:</label>
+  <span data-value="1">☆</span>
+  <span data-value="2">☆</span>
+  <span data-value="3">☆</span>
+  <span data-value="4">☆</span>
+  <span data-value="5">☆</span>
+</div>
+<p>Selected Stars: <span id="rating-value">0</span></p>
+
+  <button type="submit">Submit Review</button>
+  </form>
+  </div> <!-- Close reviewForm-container -->        
+</div>
+</div>
+
+
+
+    <div class="footer">
+        <div class="footer-container">
+            <p>&copy; 2024 Marlon Fadez. All rights reserved.</p>
+            <div class="social-icons">
+                <a href="#" target="_blank" rel="noopener" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank" rel="noopener" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" target="_blank" rel="noopener" title="Messenger"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div> 
+    </div>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper('.mySwiper', {
+    loop: true,
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    autoplay: {
+      delay: 3000,
+    },
+  });
+
+
+  const sampleReviews = [
+  {
+    name: "Alice",
+    email: "alice@example.com",
+    reviewText: "Amazing service! Highly recommend.",
+    rating: 5,
+    date: "2024-04-27 10:00 AM"
+  },
+  {
+    name: "Bob",
+    email: "bob@example.com",
+    reviewText: "Good experience, will come back again.",
+    rating: 4,
+    date: "2024-04-27 10:05 AM"
+  },
+  {
+    name: "Charlie",
+    email: "charlie@example.com",
+    reviewText: "Average service, room for improvement.",
+    rating: 3,
+    date: "2024-04-27 10:10 AM"
+  }
+];
+
+// Function to create review HTML element
+function createReviewHTML(review) {
+  const reviewDiv = document.createElement('div');
+  reviewDiv.className = 'review';
+
+  // Generate star icons based on rating
+  let starsHTML = '';
+  for (let i = 1; i <= 5; i++) {
+    starsHTML += i <= review.rating ? '★' : '☆';
+  }
+
+  reviewDiv.innerHTML = `
+    <div class="review-container">
+      <h3>${review.name}</h3>
+      <div class="review-stars"></div> <!-- Empty container for stars -->
+      <p>${review.reviewText}</p>
+      <small>${review.date}</small>
+    </div>
+  `;
+
+  // Populate the stars inside the review container
+  const starsContainer = reviewDiv.querySelector('.review-stars');
+  starsContainer.innerHTML = starsHTML;
+
+  return reviewDiv;
+}
+
+// Load initial reviews
+const reviewContainer = document.getElementById('review-cards');
+
+sampleReviews.forEach(review => {
+  const reviewHTML = createReviewHTML(review);
+  reviewContainer.appendChild(reviewHTML);
+});
+
+// Handle star rating click events
+const stars = document.querySelectorAll('#star-rating span');
+const ratingDisplay = document.getElementById('rating-value');
+
+// Function to update stars display
+function updateStars(rating) {
+  stars.forEach(star => {
+    if (parseInt(star.getAttribute('data-value')) <= rating) {
+      star.textContent = '★';
+    } else {
+      star.textContent = '☆';
+    }
+  });
+  ratingDisplay.textContent = rating; // update the displayed rating
+}
+
+// Attach event listeners to stars
+stars.forEach(star => {
+  star.addEventListener('click', () => {
+    const value = parseInt(star.getAttribute('data-value'));
+    updateStars(value);
+  });
+});
+
+// Handle form submission
+document.getElementById('reviewForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  // Get form values
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const reviewText = document.getElementById('reviewText').value;
+  const rating = document.getElementById('rating-value').textContent; // get current rating
+  const date = new Date().toLocaleString();
+
+  const newReview = {
+    name,
+    email,
+    reviewText,
+    rating: parseInt(rating),
+    date
+  };
+
+  // Create review HTML and add it to the top
+  const reviewHTML = createReviewHTML(newReview);
+  reviewContainer.insertBefore(reviewHTML, reviewContainer.firstChild);
+
+  // Reset the form and reset star display
+  document.getElementById('reviewForm').reset();
+  updateStars(0); // reset stars display to empty
+  ratingDisplay.textContent = '0'; // reset rating value display
+});
+</script>
+
+</body>
+</html>   
