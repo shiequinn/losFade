@@ -2,7 +2,7 @@
 margin:0;
 padding:0;
 box-sizing: border-box;
-color:antiquewhite;
+color:white;
 font-family: "Bebas Neue", sans-serif;
 font-weight: 800;
 font-style: normal;
@@ -115,7 +115,7 @@ html,body{
     background-color: rgb(26, 24, 24);
     border-radius: 30%;
     padding:10px;
-    border: 1px solid rgb(93, 89, 89);
+    border: 1px solid rgb(91, 89, 89);
    
   
 }

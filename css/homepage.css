@@ -2,7 +2,7 @@
 margin:0;
 padding:0;
 box-sizing: border-box;
-color:white;
+color:whitesmoke;
 font-family: "Bebas Neue", sans-serif;
 font-weight: 800;
 font-style: normal;
@@ -199,6 +199,8 @@ nav ul li a{
     text-align: center;
     object-fit:fill;
 }
+
+
 /* Container for all review cards */
 .review{
     width:100%;
@@ -210,16 +212,31 @@ nav ul li a{
     flex-direction:column;
     margin-top:20px;
     padding: 10px;
+
 }
-.review-container {
-  width:100%;
-  height:100%;
+.reviews-container {
+  width: 100%;
+  height: 100%;
   display: flex;
+  justify-content: center; 
+  align-items: center;
+  text-align: center;
   flex-direction:column;
-  gap: 20px;
-  padding:10px;
-  color:white;
+  margin-top: 20px;
+  padding: 10px;
 }
+.review-slider{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    text-align: center;
+    position: relative; /* For positioning the buttons */
+    flex-direction:row;
+    overflow-x: auto; /* Enable horizontal scrolling */ 
+}
+
 
 #review-cards {
   width:100%;
@@ -227,22 +244,20 @@ nav ul li a{
   display: flex;
   flex-direction:row;
   overflow-x: auto; /* Enable horizontal scrolling */
-  scroll-snap-type: x mandatory; /* Snap to each card */
+  color: black;
+
+  
 
 }
 
 /* Style for each review card */
 .review-card {
-  width:300px;
-  height:300px;
+  width:100%;
+  height:100%;
   display: flex;
   flex-direction:row;
-  border-radius: 8px;
-  transition: box-shadow 0.3s ease;
-  background-color: rgb(54, 53, 53);
-  scroll-snap-align: start; /* Snap to the start of each card */
-  cursor: pointer;
-
+  justify-content: center;
+  align-items: center;
 }
 .review-card::after {
   content: '';
@@ -251,11 +266,6 @@ nav ul li a{
   left: 0;
   width: 100%;
   height: 100%;
-  border-radius: 8px;
-  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow */
-}
-.review-card:hover {
-  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2); /* More pronounced shadow on hover */
 }
 
 /* Title style */
@@ -263,77 +273,113 @@ nav ul li a{
   margin: 0;
   font-size:25px;
   color:black;
+  padding: 10px;
+  margin: 10px;
+}
+.slider-controls {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height:100%;
+}
+.slider-controls button {
+  font-size: 40px;
+  color:black;
+  background: none;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
 }
 
-/* Stars rating style */
+/*for review.html*/
+.review-container {
+  width:100%;
+  height:100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction:column;
+  overflow-x: auto; /* Enable horizontal scrolling */
+  color: black;
+}
+/* Review text */
+#reviewText {
+    width: 100%;
+    height: 100px;
+    padding: 5px;  
+    font-size: 1em;
+    color:gray;
+}
+.review-container p{
+    font-size: 16px;
+    color: gray;
+}
+
+* Stars rating style */
 #star-rating span {
   font-size: 1.2em;
-  color: #f39c12; /* Gold color for stars */
+  color: gold; /* Gold color for stars */
   margin-top: 4px;
   cursor: pointer;
 }
 .review-stars {
-  color: gold;
-  font-size: 1.2em; /* optional */
-}
-
-/* Review meta info (name and date) */
-.review-meta {
-  font-size: 0.9em;
-  color: white;
-}
-
-/* Review text */
-.review-text {
-  font-size: 1em;
-  line-height: 1.5;
-  color: white;
-  margin-top: 5px;
-}
-
-/* Email info */
-.review-email {
-  font-size: 0.8em;
-  color: white;
-  margin-top: 5px;
-}
-.reviewForm-container{
-    width:400px;
-    height:400px;
-    display:flex;
-    justify-content:center; 
+    display: flex;
+    justify-content: center;
     align-items: center;
-    text-align:start;
-    flex-direction:column;
-    margin-top:20px;
-    background-color: rgb(54, 53, 53);
-    padding: 20px;
+    gap: 5px;
+    flex-direction: row;
+    padding: 5px;
+    color: gold;
+    font-size: 1.2em; /* optional */
 }
+
 form{
     width:400px;
-    height:400px;
+    height:100%;
     display:flex;
     justify-content:center; 
     align-items: center;
     text-align:start;
     flex-direction:column;
     margin-top:20px;
-    background-color: rgb(54, 53, 53);
-    padding: 20px;  
+    background-color: rgb(105, 102, 102);
+    padding: 20px; 
+    border-radius: 10px; 
+   
+}
+.my-form {
+  background-image: url('your-image-path.jpg');
+  background-size: cover;
+  background-position: center; 
+  background-repeat: no-repeat; 
+  padding: 20px; 
+}
+
+
+/* Email info */
+.review-info {
+  font-size: 0.9em;
+  color:rgb(181, 173, 173); 
+  display: block;
+  margin-bottom: 8px;
 }
 form h2{
     font-size: 20px;
-    color: white;
+    color:whitesmoke;
     margin-bottom: 10px;
 }
 label{
+    width:100%;
     font-size: 16px;
-    color:white;
+    color:whitesmoke;
     margin-bottom: 5px;
 }
-input[type="text"], input[type="email"], textarea{
+input[type="text"], input[type="email"]{
     width: 100%;
-    height:100px;
+    height:100%;
     padding: 10px;
     margin-bottom: 10px;
     border: none;
@@ -345,11 +391,10 @@ label[for="review"]{
 }
 label[for="rating"]{
     margin-top: 10px;
-    color:white;
 }
 button[type="submit"]{
     padding: 10px 20px;
-    background-color: rgb(244, 21, 21);
+    background-color: rgb(27, 22, 22);
     color:white;
     border: none;
     border-radius: 4px;

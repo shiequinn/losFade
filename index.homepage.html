@@ -68,16 +68,23 @@
 
 
  <div class="review">
-     <div class="review-container">
      <div class="title-review">
     <h2>What Our Customers Say</h2>
     </div>
-    <div class="review-card" id="review-cards">
-      <!-- Existing reviews will be inserted here by JavaScript -->
-    </div>
+    <div class="reviews-container">
+            <div class="review-slider" id="review-slider">
+            <div class="slider-controls">
+            <button id="prev-btn" type="button"><</button>
+            <div class="review-card" id="review-cards">
+             <!-- Existing reviews will be inserted here by JavaScript -->
+            </div>
+            <button id="next-btn" type="button">></button>
+                </div>
+            </div>
+   </div>
 
-<div class="reviewForm-container">
-<form id="reviewForm">
+
+<form  class="my-form" id="reviewForm">
   <h2>Leave a Review</h2>
   <label for="name">Name:</label>
   <input type="text" id="name" required />
@@ -89,7 +96,7 @@
   <textarea id="reviewText" required></textarea>
 
  <div id="star-rating">
-<div class="review-stars"></div>
+<div class="review-stars">
   <label for="rating">Rating:</label>
   <span data-value="1">☆</span>
   <span data-value="2">☆</span>
@@ -97,12 +104,11 @@
   <span data-value="4">☆</span>
   <span data-value="5">☆</span>
 </div>
+</div>
 <p>Selected Stars: <span id="rating-value">0</span></p>
 
-  <button type="submit">Submit Review</button>
-  </form>
-  </div> <!-- Close reviewForm-container -->        
-</div>
+  <button type="submit">Submit Review</button>  
+</form>   
 </div>
 
 
@@ -136,37 +142,38 @@
     },
   });
 
-
-  const sampleReviews = [
+// Sample reviews with email added
+const sampleReviews = [
   {
     name: "Alice",
-    email: "alice@example.com",
     reviewText: "Amazing service! Highly recommend.",
     rating: 5,
+    email: "alice@example.com",
     date: "2024-04-27 10:00 AM"
   },
   {
     name: "Bob",
-    email: "bob@example.com",
     reviewText: "Good experience, will come back again.",
     rating: 4,
+    email: "bob@example.com",
     date: "2024-04-27 10:05 AM"
   },
   {
     name: "Charlie",
-    email: "charlie@example.com",
     reviewText: "Average service, room for improvement.",
     rating: 3,
+    email: "charlie@example.com",
     date: "2024-04-27 10:10 AM"
   }
 ];
 
-// Function to create review HTML element
-function createReviewHTML(review) {
+const sliderContainer = document.getElementById('review-slider');
+
+sampleReviews.forEach(review => {
   const reviewDiv = document.createElement('div');
   reviewDiv.className = 'review';
 
-  // Generate star icons based on rating
+  // Generate stars
   let starsHTML = '';
   for (let i = 1; i <= 5; i++) {
     starsHTML += i <= review.rating ? '★' : '☆';
@@ -175,26 +182,37 @@ function createReviewHTML(review) {
   reviewDiv.innerHTML = `
     <div class="review-container">
       <h3>${review.name}</h3>
-      <div class="review-stars"></div> <!-- Empty container for stars -->
+      <div class="review-stars">${starsHTML}</div>
       <p>${review.reviewText}</p>
-      <small>${review.date}</small>
+      <small class="review-info">${review.email} | ${review.date}</small>
     </div>
   `;
+  sliderContainer.appendChild(reviewDiv);
+});
 
-  // Populate the stars inside the review container
-  const starsContainer = reviewDiv.querySelector('.review-stars');
-  starsContainer.innerHTML = starsHTML;
+// Slider logic
+let currentIndex = 0;
+const totalReviews = sampleReviews.length;
 
-  return reviewDiv;
+document.getElementById('next-btn').addEventListener('click', () => {
+  if (currentIndex < totalReviews - 1) {
+    currentIndex++;
+    updateSlide();
+  }
+});
+
+document.getElementById('prev-btn').addEventListener('click', () => {
+  if (currentIndex > 0) {
+    currentIndex--;
+    updateSlide();
+  }
+});
+
+function updateSlide() {
+  const offset = -currentIndex * 100; // since each review is 100% width
+  document.getElementById('review-slider').style.transform = `translateX(${offset}%)`;
 }
 
-// Load initial reviews
-const reviewContainer = document.getElementById('review-cards');
-
-sampleReviews.forEach(review => {
-  const reviewHTML = createReviewHTML(review);
-  reviewContainer.appendChild(reviewHTML);
-});
 
 // Handle star rating click events
 const stars = document.querySelectorAll('#star-rating span');
@@ -226,22 +244,22 @@ document.getElementById('reviewForm').addEventListener('submit', function(e) {
 
   // Get form values
   const name = document.getElementById('name').value;
-  const email = document.getElementById('email').value;
   const reviewText = document.getElementById('reviewText').value;
   const rating = document.getElementById('rating-value').textContent; // get current rating
+  const email = document.getElementById('email').value;
   const date = new Date().toLocaleString();
 
   const newReview = {
     name,
-    email,
     reviewText,
     rating: parseInt(rating),
+    email,
     date
   };
 
   // Create review HTML and add it to the top
   const reviewHTML = createReviewHTML(newReview);
-  reviewContainer.insertBefore(reviewHTML, reviewContainer.firstChild);
+  document.getElementById('review-cards').insertBefore(reviewHTML, document.getElementById('review-cards').firstChild);
 
   // Reset the form and reset star display
   document.getElementById('reviewForm').reset();
