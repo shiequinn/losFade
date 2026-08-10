@@ -239,6 +239,7 @@ stars.forEach(star => {
 });
 
 // Handle form submission//
+// Handle form submission//
 document.getElementById('reviewForm').addEventListener('submit', function(e) {
   e.preventDefault();
 
@@ -267,13 +268,28 @@ document.getElementById('reviewForm').addEventListener('submit', function(e) {
   })
   .then(response => response.json())
   .then(data => {
-    // Assuming your API returns the saved review
-    const reviewHTML = createReviewHTML(data);
-    document.getElementById('review-cards').insertBefore(reviewHTML, document.getElementById('review-cards').firstChild);
-    // Reset form
-    document.getElementById('reviewForm').reset();
-    updateStars(0);
-    document.getElementById('rating-value').textContent = '0';
+    // After successfully saving the review, fetch all reviews again
+    fetch('/api/reviews')
+      .then(res => res.json())
+      .then(reviews => {
+        const reviewCardsContainer = document.getElementById('review-cards');
+        // Clear current reviews
+        reviewCardsContainer.innerHTML = '';
+
+        // Sort reviews by date, newest first
+        reviews.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        // Re-render reviews
+        reviews.forEach(review => {
+          const reviewHTML = createReviewHTML(review); // Make sure you have this function
+          reviewCardsContainer.appendChild(reviewHTML);
+        });
+
+        // Reset form and stars
+        document.getElementById('reviewForm').reset();
+        updateStars(0);
+        document.getElementById('rating-value').textContent = '0';
+      });
   })
   .catch(error => console.error('Error submitting review:', error));
 });

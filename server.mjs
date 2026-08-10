@@ -2,7 +2,7 @@ import dotenv from 'dotenv';
 import express from 'express';
 import mongoose from 'mongoose';
 
-// Import models at the top
+
 import Review from './models/review.js';
 import User from './models/users.js';
 
