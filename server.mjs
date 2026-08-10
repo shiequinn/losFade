@@ -2,6 +2,10 @@ import dotenv from 'dotenv';
 import express from 'express';
 import mongoose from 'mongoose';
 
+// Import models at the top
+import Review from './models/review.js';
+import User from './models/users.js';
+
 // Load env variables
 dotenv.config({ path: 'C:/Users/shieq/OneDrive/Desktop/BarberShop_marlon/.env' });
 console.log('MongoDB URI:', process.env.MONGODB_URI);
@@ -20,10 +24,6 @@ mongoose.connect(mongoURI)
 
     app.use(express.json());
     app.use(express.urlencoded({ extended: true }));
-
-    // Import models
-    import Review from './models/Review.js';
-    import User from './models/User.js';
 
     // Routes
     app.get('/review', async (req, res) => {
