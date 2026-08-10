@@ -1,55 +1,31 @@
-// Load environment variables from specified path
 import dotenv from 'dotenv';
-
-dotenv.config({ path: 'C:/Users/shieq/OneDrive/Desktop/BarberShop_marlon/.env' });
-
-// Log to verify
-console.log('MongoDB URI:', process.env.MONGODB_URI);
-
-// Import necessary modules
 import express from 'express';
 import mongoose from 'mongoose';
 
-const mongoURI = process.env.MONGODB_URI;
+// Load env variables
+dotenv.config({ path: 'C:/Users/shieq/OneDrive/Desktop/BarberShop_marlon/.env' });
+console.log('MongoDB URI:', process.env.MONGODB_URI);
 
-// Check if URI is defined
+const mongoURI = process.env.MONGODB_URI;
 if (!mongoURI) {
   console.error('MongoDB URI is not defined. Check your .env file.');
   process.exit(1);
 }
 
-// Connect to MongoDB
 mongoose.connect(mongoURI)
   .then(() => {
     console.log('Successfully connected to MongoDB!');
 
-    // Initialize Express app
     const app = express();
 
-    // Middleware
-    app.use(express.json()); // built-in middleware for parsing JSON
+    app.use(express.json());
     app.use(express.urlencoded({ extended: true }));
 
-    // Define Review schema
-    const reviewSchema = new mongoose.Schema({
-      name: String,
-      review: String,
-      date: { type: Date, default: Date.now },
-    });
+    // Import models
+    import Review from './models/Review.js';
+    import User from './models/User.js';
 
-    const Review = mongoose.model('Review', reviewSchema);
-
-    // **Define User schema here after connection is established**
-    const userSchema = new mongoose.Schema({
-      name: String,
-      email: String,
-    });
-
-    const User = mongoose.model('User', userSchema);
-
-    // API Endpoints
-
-    // Get all reviews
+    // Routes
     app.get('/review', async (req, res) => {
       try {
         const reviews = await Review.find();
@@ -59,20 +35,18 @@ mongoose.connect(mongoURI)
       }
     });
 
-    // Add a new review
     app.post('/review', async (req, res) => {
-      const { name, review } = req.body; // ensure your frontend sends 'review'
-      const newReview = new Review({ name, review });
+      const { name, reviewText } = req.body;
+      const newReview = new Review({ name, reviewText });
       try {
         await newReview.save();
-        res.status(201).json({ message: 'Review added successfully' });
+        res.status(201).json(newReview);
       } catch (err) {
         res.status(400).json({ message: err.message });
       }
     });
 
-    // **Add route to save a user, for example:**
-
+    // Save user route
     app.post('/add-user', async (req, res) => {
       const { name, email } = req.body;
       const newUser = new User({ name, email });
@@ -84,12 +58,10 @@ mongoose.connect(mongoURI)
       }
     });
 
-    // Start server
     const PORT = process.env.PORT || 4000;
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });
-
   })
   .catch((err) => {
     console.error('MongoDB connection error:', err);

@@ -238,14 +238,14 @@ stars.forEach(star => {
   });
 });
 
-// Handle form submission
+// Handle form submission//
 document.getElementById('reviewForm').addEventListener('submit', function(e) {
   e.preventDefault();
 
   // Get form values
   const name = document.getElementById('name').value;
   const reviewText = document.getElementById('reviewText').value;
-  const rating = document.getElementById('rating-value').textContent; // get current rating
+  const rating = document.getElementById('rating-value').textContent;
   const email = document.getElementById('email').value;
   const date = new Date().toLocaleString();
 
@@ -257,14 +257,25 @@ document.getElementById('reviewForm').addEventListener('submit', function(e) {
     date
   };
 
-  // Create review HTML and add it to the top
-  const reviewHTML = createReviewHTML(newReview);
-  document.getElementById('review-cards').insertBefore(reviewHTML, document.getElementById('review-cards').firstChild);
-
-  // Reset the form and reset star display
-  document.getElementById('reviewForm').reset();
-  updateStars(0); // reset stars display to empty
-  ratingDisplay.textContent = '0'; // reset rating value display
+  // Send to backend API
+  fetch('/api/reviews', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(newReview)
+  })
+  .then(response => response.json())
+  .then(data => {
+    // Assuming your API returns the saved review
+    const reviewHTML = createReviewHTML(data);
+    document.getElementById('review-cards').insertBefore(reviewHTML, document.getElementById('review-cards').firstChild);
+    // Reset form
+    document.getElementById('reviewForm').reset();
+    updateStars(0);
+    document.getElementById('rating-value').textContent = '0';
+  })
+  .catch(error => console.error('Error submitting review:', error));
 });
 </script>
 
