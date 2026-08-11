@@ -350,13 +350,6 @@ form{
     border-radius: 10px; 
    
 }
-.my-form {
-  background-image: url('images/contact.jpg');
-  background-size: cover;
-  background-position: center; 
-  background-repeat: no-repeat; 
-  padding: 20px; 
-}
 
 
 /* Email info */

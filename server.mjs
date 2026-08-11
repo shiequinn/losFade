@@ -33,7 +33,7 @@ db.getConnection((err, connection) => {
 });
 
 // Routes
-app.get('/reviews', (req, res) => {
+app.get('/api/reviews', (req, res) => {
   db.query('SELECT id, name, reviewText, rating, email, date FROM reviews', (err, results) => {
     if (err) {
       console.error('Error fetching reviews:', err);
@@ -43,7 +43,7 @@ app.get('/reviews', (req, res) => {
   });
 });
 
-app.post('/reviews', (req, res) => {
+app.post('/api/reviews', (req, res) => {
   const { name, reviewText, rating, email, date } = req.body;
 
   // Basic validation
