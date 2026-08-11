@@ -143,7 +143,6 @@
   });
 
 // Sample reviews with email added
-// Sample reviews for initial display
 const sampleReviews = [
   {
     name: "Alice",
@@ -170,15 +169,14 @@ const sampleReviews = [
 
 const sliderContainer = document.getElementById('review-slider');
 
-// Function to create review HTML element
 function createReviewHTML(review) {
   const reviewDiv = document.createElement('div');
   reviewDiv.className = 'review';
 
-  // Generate stars
+  // Generate stars with spans for clickability
   let starsHTML = '';
   for (let i = 1; i <= 5; i++) {
-    starsHTML += i <= review.rating ? '★' : '☆';
+    starsHTML += `<span class="star" data-value="${i}">☆</span>`;
   }
 
   reviewDiv.innerHTML = `
@@ -189,17 +187,39 @@ function createReviewHTML(review) {
       <small class="review-info">${review.email} | ${review.date}</small>
     </div>
   `;
+
+  // Attach event listeners to stars for clicking
+  const stars = reviewDiv.querySelectorAll('.star');
+  stars.forEach(star => {
+    star.addEventListener('click', () => {
+      const val = parseInt(star.getAttribute('data-value'));
+      updateReviewStars(reviewDiv, val);
+      // Optional: store rating if needed
+      review.rating = val;
+    });
+  });
+
+  // Set initial star display
+  updateReviewStars(reviewDiv, review.rating);
+
   return reviewDiv;
 }
 
-// Function to display reviews (samples or fetched)
+function updateReviewStars(reviewDiv, rating) {
+  const starElements = reviewDiv.querySelectorAll('.star');
+  starElements.forEach(star => {
+    const starValue = parseInt(star.getAttribute('data-value'));
+    star.textContent = starValue <= rating ? '★' : '☆';
+  });
+}
+
+// Function to display reviews
 function displayReviews(reviews) {
   sliderContainer.innerHTML = '';
   reviews.forEach(review => {
     const reviewHTML = createReviewHTML(review);
     sliderContainer.appendChild(reviewHTML);
   });
-  // Reset slider position
   currentIndex = 0;
   updateSlide();
 }
@@ -209,15 +229,15 @@ displayReviews(sampleReviews);
 
 // Slider logic
 let currentIndex = 0;
-const totalReviews = sampleReviews.length;
 
 function updateSlide() {
-  const offset = -currentIndex * 100; // assuming each review is 100% width
+  const offset = -currentIndex * 100; // assuming each review takes 100% width
   document.getElementById('review-slider').style.transform = `translateX(${offset}%)`;
 }
 
 document.getElementById('next-btn').addEventListener('click', () => {
-  if (currentIndex < totalReviews - 1) {
+  const reviewsCount = sampleReviews.length;
+  if (currentIndex < reviewsCount - 1) {
     currentIndex++;
     updateSlide();
   }
@@ -230,25 +250,22 @@ document.getElementById('prev-btn').addEventListener('click', () => {
   }
 });
 
-// Handle star rating
-const stars = document.querySelectorAll('#star-rating span');
+// Handle star rating in review form
+const formStars = document.querySelectorAll('#star-rating span');
 const ratingDisplay = document.getElementById('rating-value');
 
 function updateStars(rating) {
-  stars.forEach(star => {
-    if (parseInt(star.getAttribute('data-value')) <= rating) {
-      star.textContent = '★';
-    } else {
-      star.textContent = '☆';
-    }
+  formStars.forEach(star => {
+    const val = parseInt(star.getAttribute('data-value'));
+    star.textContent = val <= rating ? '★' : '☆';
   });
   ratingDisplay.textContent = rating;
 }
 
-stars.forEach(star => {
+formStars.forEach(star => {
   star.addEventListener('click', () => {
-    const value = parseInt(star.getAttribute('data-value'));
-    updateStars(value);
+    const val = parseInt(star.getAttribute('data-value'));
+    updateStars(val);
   });
 });
 
@@ -258,14 +275,14 @@ document.getElementById('reviewForm').addEventListener('submit', function(e) {
 
   const name = document.getElementById('name').value;
   const reviewText = document.getElementById('reviewText').value;
-  const rating = document.getElementById('rating-value').textContent;
+  const rating = parseInt(document.getElementById('rating-value').textContent);
   const email = document.getElementById('email').value;
   const date = new Date().toISOString();
 
   const newReview = {
     name,
     reviewText,
-    rating: parseInt(rating),
+    rating,
     email,
     date
   };
@@ -279,18 +296,17 @@ document.getElementById('reviewForm').addEventListener('submit', function(e) {
   .then(response => response.json())
   .then(() => {
     // Fetch updated reviews from backend
-    fetch('/api/reviews')
-      .then(res => res.json())
-      .then(reviews => {
-        // Sort reviews by date, newest first
-        reviews.sort((a, b) => new Date(b.date) - new Date(a.date));
-        // Display reviews
-        displayReviews(reviews);
-        // Update slider count
-        currentIndex = 0;
-        updateSlide();
-      });
-    // Reset form and stars UI
+    return fetch('/api/reviews');
+  })
+  .then(res => res.json())
+  .then(reviews => {
+    // Add the new review at the top
+    reviews.unshift(newReview);
+    // Sort reviews by date (newest first)
+    reviews.sort((a, b) => new Date(b.date) - new Date(a.date));
+    // Display updated reviews
+    displayReviews(reviews);
+    // Reset form and star UI
     document.getElementById('reviewForm').reset();
     updateStars(0);
     document.getElementById('rating-value').textContent = '0';
