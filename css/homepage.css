@@ -1,8 +1,8 @@
 *{
 margin:0;
 padding:0;
+color:#706e6d;
 box-sizing: border-box;
-color:whitesmoke;
 font-family: "Bebas Neue", sans-serif;
 font-weight: 800;
 font-style: normal;
@@ -174,99 +174,116 @@ nav ul li a{
     transform: translateX(-100%);
   }
 }
-.slide-photo{
-    width:100%;
-    height:100%;
-    display:flex;
-    justify-content:center; 
-    align-items: center;
-    text-align: center;
-}
-.slide-photo-container{
-    width:100%;
-    height:100%;
-    display:flex;
-    justify-content:center; 
-    align-items: center;
-    text-align: center;
-}
-.slide-photo-container img{
+
+/*photo album collage*/
+
+.collage{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 145px;
+    grid-auto-flow: dense;
+    gap: 10px; 
     width:100%;
     height:500px;
-    display:flex;
-    justify-content:center; 
-    align-items: center;
-    text-align: center;
-    object-fit:fill;
+    max-width: 1000px; /* Optional: limit the maximum width of the collage */
+    margin: 0 auto; /* Center the collage */
+}
+.collage img{
+    width: 100%;
+    height: 100%;
+    object-fit:cover;
+    object-position: center;
+    display: block;
+}
+.collage > div {
+    overflow: hidden;
+    border-radius: 8px;
+}
+.collage .big {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+.collage .tall {
+    grid-row: span 1;
+}
+.collage .wide {
+    grid-column: span 2;
 }
 
 
 /* Container for all review cards */
-.review{
-    width:100%;
-    height:100%;
-    display:flex;
-    justify-content:center; 
-    align-items: center;
-    text-align: center;
-    flex-direction:column;
-    margin-top:20px;
-    padding: 10px;
-
-}
-.reviews-container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center; 
-  align-items: center;
-  text-align: center;
-  flex-direction:column;
-  margin-top: 20px;
-  padding: 10px;
-}
-.review-slider{
+  .review {
     width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: center; 
-    align-items: center;
+    padding: 20px;
     text-align: center;
-    position: relative; /* For positioning the buttons */
-    flex-direction:row;
-    overflow-x: auto; /* Enable horizontal scrolling */ 
+       
+  }
+
+.review-container {
+  width: 100%;
+  background-color: rgb(237, 238, 239);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
 
-#review-cards {
-  width:100%;
-  height:100%;
+.review-sliders,
+#review-slider {
   display: flex;
+  align-items: stretch;
   flex-direction:row;
-  overflow-x: auto; /* Enable horizontal scrolling */
-  color: black;
+  transition: transform 0.4s ease-in-out;
+  width: 100%;
+ 
+}
+.slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  gap: 15px;
+  max-width: 1200px;
+  margin: 0 auto;   
+  padding:20px;
+}
 
-  
+.review-viewport {
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+}
 
+.review-card {
+  flex: 0 0 calc(100% / 3);
+  max-width: calc(100% / 3);
+  box-sizing: border-box;
+  padding: 20px;
+  text-align: center;
+  display:flex;
+  flex-direction: column;
+  justify-content: center; 
+  min-height: 250px;
+}
+#prev-btn,
+#next-btn {
+  cursor: pointer;
+  flex-shrink: 0;
+  z-index: 2;
+  background-color: rgb(27, 22, 22);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 10px;
+}
+#prev-btn:hover,
+#next-btn:hover {
+  background-color: rgb(122, 108, 108);
+}
+.review-card .review-stars{
+    margin-top: auto;
 }
 
 /* Style for each review card */
-.review-card {
-  width:100%;
-  height:100%;
-  display: flex;
-  flex-direction:row;
-  justify-content: center;
-  align-items: center;
-}
-.review-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
 
 /* Title style */
 .title-review h2{
@@ -276,49 +293,23 @@ nav ul li a{
   padding: 10px;
   margin: 10px;
 }
-.slider-controls {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  height:100%;
-}
-.slider-controls button {
-  font-size: 40px;
-  color:black;
-  background: none;
-  border: none;
-  padding: 10px;
-  cursor: pointer;
-}
+
 
 /*for review.html*/
-.review-container {
-  width:100%;
-  height:100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction:column;
-  overflow-x: auto; /* Enable horizontal scrolling */
-  color: black;
-}
 /* Review text */
 #reviewText {
     width: 100%;
     height: 100px;
     padding: 5px;  
     font-size: 1em;
-    color:gray;
+    color:#252121;
 }
 .review-container p{
     font-size: 16px;
-    color: gray;
+    color: #252121;
 }
 
-* Stars rating style */
+/* Stars rating style */
 #star-rating span {
   font-size: 1.2em;
   color: gold; /* Gold color for stars */
@@ -335,10 +326,17 @@ nav ul li a{
     color: gold;
     font-size: 1.2em; /* optional */
 }
+.review-form-container{
+    width:100%;
+    height:auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
 form{
     width:400px;
-    height:100%;
+    height:auto;
     display:flex;
     justify-content:center; 
     align-items: center;
@@ -352,21 +350,15 @@ form{
 }
 
 /* Email info */
-.review-info {
-  font-size: 0.9em;
-  color:rgb(181, 173, 173); 
-  display: block;
-  margin-bottom: 8px;
-}
 form h2{
-    font-size: 20px;
-    color:whitesmoke;
+    color: black;
+    font-size: 25px;
     margin-bottom: 10px;
 }
 label{
     width:100%;
     font-size: 16px;
-    color:whitesmoke;
+    color:black;
     margin-bottom: 5px;
 }
 input[type="text"], input[type="email"]{
@@ -394,9 +386,27 @@ button[type="submit"]{
     cursor: pointer;
 }
 button[type="submit"]:hover{
-    background-color: rgb(122, 108, 108);
+    background-color: white;
+    color: black;
+}
+.review-form-container p,
+.review-form-container span{
+    font-size: 16px;
+    color: black;
 }
 
+/* Show fewer cards on smaller screens */
+@media (max-width: 700px) {
+  .review-card {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .review-card {
+    flex-basis: 100%;
+  }
+}
 
 
 

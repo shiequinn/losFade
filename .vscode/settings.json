@@ -7,12 +7,12 @@
             },
             "ssh": "Disabled",
             "previewLimit": 50,
-            "server": "localhost",
-            "port": 3306,
+            "server": "mysql-2784edef-shiequinn0601-6897.l.aivencloud.com",
+            "port": 15191,
             "driver": "MySQL",
-            "name": "mysql2",
-            "database": "reviews_db",
-            "username": "root"
+            "name": "MarlonBarberShop",
+            "username": "avnadmin",
+            "database": "my_second_project_marlonBarbershop"
         }
     ]
 }

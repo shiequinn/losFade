@@ -50,54 +50,61 @@
        </p>
    </div>
 
-     <div class="slide-photo">
-   <div class="slide-photo-container">
-        <div class="swiper mySwiper">
-            <div class="swiper-wrapper">
-                <div class="swiper-slide"><img src="images/photo1.jpg" alt="slide 1"></div>
-                <div class="swiper-slide"><img src="images/photo2.jpg" alt="slide 2"></div>
-                <div class="swiper-slide"><img src="images/photo3.jpg" alt="slide 3"></div>
-                <div class="swiper-slide"><img src="images/photo4.jpg" alt="slide 4"></div>
-                <div class="swiper-slide"><img src="images/photo5.jpg" alt="slide 5"></div>
-                <div class="swiper-slide"><img src="images/photo6.jpg" alt="slide 6"></div>
+     <div class="album-photo">
+   <div class="swiper album-photo-container">
+        <div class="swiper-wrapper album-photo-wrapper">
+            <div class="swiper-slide">
+            <div class="collage">
+              
+                <div class="big"><img src="images/photo5.jpg" alt="slide 5"></div>
+                <div class="tall"><img src="images/photo3.jpg" alt="slide 3"></div>
+                <div class="big"><img src="images/photo1.jpg" alt="slide 1"></div>
+                <div class="tall"><img src="images/photo2.jpg" alt="slide 2"></div>
+                <div class="wide"><img src="images/imageLogo.jpg" alt="slide 6"></div>
             </div>
-            <div class="swiper-pagination"></div>
+        </div>
+        <!-- Add Swiper pagination if needed -->
+        <div class="swiper-pagination"></div>
         </div>
     </div>
-   </div>
 
-
+<!-- Review Section --> 
  <div class="review">
-     <div class="title-review">
+  <div class="title-review">
     <h2>What Our Customers Say</h2>
+  </div>
+
+  <div class="review-container">
+      <div class="slider-controls">
+        <button id="prev-btn" type="button" aria-label="Previous reviews">‹</button>
+
+        <div class="review-viewport">
+        <div class="review-sliders" id="review-slider">
+            <!-- Individual review cards are inserted here by JavaScript -->
+          </div>
+        </div>
+
+        <button id="next-btn" type="button" aria-label="Next reviews">›</button>
+      </div>
     </div>
-    <div class="reviews-container">
-            <div class="review-slider" id="review-slider">
-            <div class="slider-controls">
-            <button id="prev-btn" type="button"><</button>
-            <div class="review-card" id="review-cards">
-             <!-- Existing reviews will be inserted here by JavaScript -->
-            </div>
-            <button id="next-btn" type="button">></button>
-                </div>
-            </div>
-   </div>
-
-
+  </div>
+</div>
+<div class="review-form-container">
 <form id="reviewForm">
   <h2>Leave a Review</h2>
   <label for="name">Name:</label>
-  <input type="text" id="name" required />
+  <input type="text" id="name" name="name" required />
 
-  <label for="email">Email:</label>
-  <input type="email" id="email" required />
+  <label for="position">Position</label>
+  <input type="text" id="position" name="position" required />
 
   <label for="reviewText">Review:</label>
-  <textarea id="reviewText" required></textarea>
+  <textarea id="reviewText" name="reviewText" required></textarea>
 
  <div id="star-rating">
 <div class="review-stars">
   <label for="rating">Rating:</label>
+  <input type="hidden" id="rating" name="rating" value="0" />
   <span data-value="1">☆</span>
   <span data-value="2">☆</span>
   <span data-value="3">☆</span>
@@ -126,174 +133,6 @@
 
 <!-- Swiper JS -->
 <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
-
-<script>
-  var swiper = new Swiper('.mySwiper', {
-    loop: true,
-    pagination: {
-      el: '.swiper-pagination',
-      clickable: true,
-    },
-    navigation: {
-      nextEl: '.swiper-button-next',
-      prevEl: '.swiper-button-prev',
-    },
-    autoplay: {
-      delay: 3000,
-    },
-  });
-
-// Sample reviews with email added
-const sampleReviews = [
-  {
-    name: "Alice",
-    reviewText: "Amazing service! Highly recommend.",
-    rating: 5,
-    email: "alice@example.com",
-    date: "2024-04-27 10:00 AM"
-  },
-  {
-    name: "Bob",
-    reviewText: "Good experience, will come back again.",
-    rating: 4,
-    email: "bob@example.com",
-    date: "2024-04-27 10:05 AM"
-  },
-  {
-    name: "Charlie",
-    reviewText: "Average service, room for improvement.",
-    rating: 3,
-    email: "charlie@example.com",
-    date: "2024-04-27 10:10 AM"
-  }
-];
-
-const sliderContainer = document.getElementById('review-slider');
-
-sampleReviews.forEach(review => {
-  const reviewDiv = document.createElement('div');
-  reviewDiv.className = 'review';
-
-  // Generate stars
-  let starsHTML = '';
-  for (let i = 1; i <= 5; i++) {
-    starsHTML += i <= review.rating ? '★' : '☆';
-  }
-
-  reviewDiv.innerHTML = `
-    <div class="review-container">
-      <h3>${review.name}</h3>
-      <div class="review-stars">${starsHTML}</div>
-      <p>${review.reviewText}</p>
-      <small class="review-info">${review.email} | ${review.date}</small>
-    </div>
-  `;
-  sliderContainer.appendChild(reviewDiv);
-});
-
-// Slider logic
-let currentIndex = 0;
-const totalReviews = sampleReviews.length;
-
-document.getElementById('next-btn').addEventListener('click', () => {
-  if (currentIndex < totalReviews - 1) {
-    currentIndex++;
-    updateSlide();
-  }
-});
-
-document.getElementById('prev-btn').addEventListener('click', () => {
-  if (currentIndex > 0) {
-    currentIndex--;
-    updateSlide();
-  }
-});
-
-function updateSlide() {
-  const offset = -currentIndex * 100; // since each review is 100% width
-  document.getElementById('review-slider').style.transform = `translateX(${offset}%)`;
-}
-
-
-// Handle star rating click events
-const stars = document.querySelectorAll('#star-rating span');
-const ratingDisplay = document.getElementById('rating-value');
-
-// Function to update stars display
-function updateStars(rating) {
-  stars.forEach(star => {
-    if (parseInt(star.getAttribute('data-value')) <= rating) {
-      star.textContent = '★';
-    } else {
-      star.textContent = '☆';
-    }
-  });
-  ratingDisplay.textContent = rating; // update the displayed rating
-}
-
-// Attach event listeners to stars
-stars.forEach(star => {
-  star.addEventListener('click', () => {
-    const value = parseInt(star.getAttribute('data-value'));
-    updateStars(value);
-  });
-});
-
-// Handle form submission//
-document.getElementById('reviewForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-
-  // Get form values
-  const name = document.getElementById('name').value;
-  const reviewText = document.getElementById('reviewText').value;
-  const rating = document.getElementById('rating-value').textContent;
-  const email = document.getElementById('email').value;
-  const date = new Date().toLocaleString();
-
-  const newReview = {
-    name,
-    reviewText,
-    rating: parseInt(rating),
-    email,
-    date
-  };
-
-  // Send to backend API
-  fetch('/api/reviews', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(newReview)
-  })
-  .then(response => response.json())
-  .then(data => {
-    // After successfully saving the review, fetch all reviews again
-    fetch('/api/reviews')
-      .then(res => res.json())
-      .then(reviews => {
-        const reviewCardsContainer = document.getElementById('review-cards');
-        // Clear current reviews
-        reviewCardsContainer.innerHTML = '';
-
-        // Sort reviews by date, newest first
-        reviews.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-        // Re-render reviews
-        reviews.forEach(review => {
-          const reviewHTML = createReviewHTML(review); // Make sure you have this function
-          reviewCardsContainer.appendChild(reviewHTML);
-        });
-
-        // Reset form and stars
-        document.getElementById('reviewForm').reset();
-        updateStars(0);
-        document.getElementById('rating-value').textContent = '0';
-      });
-  })
-  .catch(error => console.error('Error submitting review:', error));
-});
-</script>
-
+<script src="js/main.js"></script>
 </body>
-</html>   
+</html> 

@@ -80,11 +80,11 @@ html,body{
 
 .frontpageNavigation-container{ 
     width:40%;
-    height:100%;
+    height:60%;
     display: flex;
     flex-direction:column;
-    padding:20px;
-    margin-top:50px;
+    padding:10px;
+    margin-top:10px;
     border-radius: 20px;
     background-color:rgb(54, 53, 53);  
     border: 5px solid rgb(54, 53, 53);
@@ -95,8 +95,8 @@ html,body{
 .toplinkButton{
     width:100%;
     height:100%;
-    padding:10px;
-    gap:20px;
+    padding:5px;
+    gap:10px;
     display: flex;
     justify-content: space-between;
     align-items:center;
@@ -106,15 +106,15 @@ html,body{
    
 }
 .toplinkButton i{
-    width:40px;
-    height:40px;
+    width:30px;
+    height:30px;
     font-size: 16px;
     justify-content:space-between;
     align-items:center;
     text-align: center;
     background-color: rgb(26, 24, 24);
     border-radius: 30%;
-    padding:10px;
+    padding:5px;
     border: 1px solid rgb(91, 89, 89);
    
   
@@ -137,12 +137,12 @@ html,body{
 
 .profile h1{
     font-weight:bolder;
-    font-size:28px;
-    margin-top:10px;
+    font-size:25px;
+    margin-top:5px;
 }
 .profile img{
-    width:100px;
-    height:100px;
+    width:80px;
+    height:80px;
     border-radius: 50%;
     justify-content: center;
 }
@@ -157,13 +157,14 @@ html,body{
 }
 .social-icons a{
     width: 50px;
-    height:50px;
+    height:20px;
     display: flex;
     justify-content: space-evenly;
     align-items: center;
     text-align: center;
     padding:10px;
-    font-size: 25px;
+    gap:20px;
+    font-size: 18px;
     text-decoration: none;
 }
 
@@ -182,7 +183,7 @@ html,body{
 }
 .logo img{
     width:100%;
-    height:230px;
+    height:200px;
     display: flex;
     justify-content: center;    
     align-items: center;
@@ -201,8 +202,8 @@ html,body{
     justify-content:space-between;
     align-items: center;
     text-align: center;
-    padding:10px;
-    gap:10px;
+    padding:5px;
+    gap:5px;
     margin-top:5px;
     border: 1px solid rgb(66, 64, 64);
 }
@@ -210,15 +211,14 @@ html,body{
     background-color: rgb(91, 89, 89);
 }
 .contact-me{
-    
     width:100%;
     height:100%;
     display: flex;
     justify-content:space-between;
     align-items: center;
     text-align: center;
-    padding:10px;
-    gap:10px;
+    padding:5px;
+    gap:5px;
     margin-top:5px;
     border: 1px solid rgb(66, 64, 64);
 }
@@ -233,15 +233,15 @@ html,body{
 }
 .contact-me a,
 .services-booking a{
-    width:40px;
-    height:40px;
+    width:30px;
+    height:30px;
     font-size: 16px;
     justify-content:space-between;
     align-items:center;
     text-align: center;
     background-color: rgb(26, 24, 24);
     border-radius: 30%;
-    padding:10px;
+    padding:5px;
     margin-bottom: 5px;
     border: 1px solid rgb(93, 89, 89);
 }
