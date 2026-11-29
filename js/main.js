@@ -147,7 +147,7 @@ stars.forEach(star => {
 // 5. Fetch existing reviews from your backend on page load
 async function loadReviews() {
   try {
-    const response = await fetch('http://localhost:4000/api/reviews');
+    const response = await fetch('https://losfade.netlify.app/api/reviews');
     if (!response.ok) throw new Error('Failed to fetch reviews');
 
     allReviews = await response.json();
@@ -181,7 +181,7 @@ document.getElementById('reviewForm')?.addEventListener('submit', async function
   };
 
   try {
-    const response = await fetch('http://localhost:4000/api/reviews', {
+    const response = await fetch('https://losfade.netlify.app/api/reviews', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newReview)
