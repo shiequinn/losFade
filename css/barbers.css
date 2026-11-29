@@ -158,10 +158,23 @@ nav ul li a{
     background-color: rgb(240, 240, 240);
     padding: 50px 0;
 }
-.barbers-section h2,
-.barbers-section p{
+.barbers-section h2{
+    font-size: 35px;
     margin-bottom: 20px;
-    color: rgb(54, 53, 53);
+    color:black;
+}
+.barbers-section p{
+    font-size: 18px;
+    color:black;
+}
+.barbers-list h3{
+    font-size: 25px;
+}
+
+.barbers-list p{
+    font-size: 18px;
+    margin-bottom: 20px;
+    color:black;
 }
 .barbers-container{
     width:80%;

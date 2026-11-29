@@ -177,6 +177,11 @@ nav ul li a{
 
 /*photo album collage*/
 
+hr{
+    border: none;
+    height: 2px;
+    background-color: rgb(54, 53, 53);
+}
 .collage{
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -266,20 +271,22 @@ nav ul li a{
   justify-content: center; 
   min-height: 250px;
 }
+
 #prev-btn,
 #next-btn {
   cursor: pointer;
   flex-shrink: 0;
   z-index: 2;
-  background-color: rgb(27, 22, 22);
-  color: white;
+  color: black;
   border: none;
   border-radius: 4px;
-  padding: 10px 10px;
+  padding: 5px 5px;
+  font-size: 30px;
 }
 #prev-btn:hover,
 #next-btn:hover {
-  background-color: rgb(122, 108, 108);
+  background-color:white;
+  
 }
 .review-card .review-stars{
     margin-top: auto;
@@ -290,7 +297,7 @@ nav ul li a{
 /* Title style */
 .title-review h2{
   margin: 0;
-  font-size:25px;
+  font-size:35px;
   color:black;
   padding: 10px;
   margin: 10px;
