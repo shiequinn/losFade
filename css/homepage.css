@@ -208,6 +208,8 @@ nav ul li a{
 }
 .collage .wide {
     grid-column: span 2;
+    padding:10px;
+  
 }
 
 
