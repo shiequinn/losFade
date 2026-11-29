@@ -192,7 +192,15 @@ nav ul li a{
     align-items: center;
     flex-wrap: wrap;
     gap: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
+.barbers-list:hover{
+    transform: scale(1.02);
+}
+
+
+
 .barber{
     width:30%;
     background-color:rgb(54, 53, 53);
