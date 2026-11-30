@@ -192,12 +192,9 @@ nav ul li a{
     align-items: center;
     flex-wrap: wrap;
     gap: 20px;
-    cursor: pointer;
-    transition: all 0.3s ease;
+
 }
-.barbers-list:hover{
-    transform: scale(1.02);
-}
+
 
 
 
@@ -211,7 +208,17 @@ nav ul li a{
     flex-direction:column;
     justify-content:center; 
     align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
+.barber:hover{
+    transform: scale(1.02);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    filter: brightness(0.45);
+
+}
+
 .barber img{
     width:100%;
     height:auto;
