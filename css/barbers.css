@@ -200,13 +200,14 @@ nav ul li a{
 
 .barber{
     width:30%;
+    height:30%;
     background-color:rgb(54, 53, 53);
     padding: 20px;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
     border-radius: 10px;
     display:flex;
     flex-direction:column;
-    justify-content:center; 
+    justify-content:center;
     align-items: center;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -215,7 +216,7 @@ nav ul li a{
     transform: scale(1.02);
     box-shadow: 0 8px 16px rgba(0,0,0,0.2);
     transition: all 0.3s ease;
-    filter: brightness(0.45);
+    filter: brightness(1.20);
 
 }
 
