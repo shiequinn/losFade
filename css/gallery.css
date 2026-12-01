@@ -289,8 +289,21 @@ nav ul li a{
     padding:10px;
     gap:10px;
 }
-
-
+.footer.social-icons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+    margin-top: 10px;
+}
+.footer .social-icons i{
+    font-size: 18px;
+    color:white;
+}
+.footer .social-icons i:hover{
+    color: blue;
+    transition: all 0.3s ease;
+}
 
 
 
