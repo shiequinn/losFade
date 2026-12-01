@@ -251,6 +251,21 @@ input, textarea{
     height:350px;
     border:0;
 }
+.location-content.social-icons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    margin-top: 10px;
+}
+.social-icons i{
+    font-size: 20px;
+    color:black;
+}
+.social-icons i:hover{
+    color: blue;
+    transition: all 0.3s ease;
+}
 
 /*footer*/
 .footer{
@@ -311,7 +326,21 @@ input, textarea{
     padding:10px;
     gap:10px;
 }
-
+.footer.social-icons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:5px;
+    margin-top: 10px;
+}
+.footer .social-icons i{
+    font-size: 18px;
+    color:white;
+}
+.footer .social-icons i:hover{
+    color: blue;
+    transition: all 0.3s ease;
+}
 
 
 

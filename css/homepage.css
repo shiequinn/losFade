@@ -182,6 +182,7 @@ hr{
     height: 2px;
     background-color: rgb(54, 53, 53);
 }
+
 .collage{
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -190,7 +191,7 @@ hr{
     gap: 10px; 
     width:100%;
     height:500px;
-    max-width: 1000px; /* Optional: limit the maximum width of the collage */
+    max-width: 1200px; /* Optional: limit the maximum width of the collage */
     margin: 0 auto; /* Center the collage */
 }
 .collage img{
@@ -214,12 +215,57 @@ hr{
 .collage .wide {
     grid-column: span 2;
     padding:10px;
+    overflow: hidden;
+    padding: 0;
+    background-color:rgb(46, 43, 43);
   
+  
+}
+.collage .text-box{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color:white;
+
+}
+.collage .text-box h2{
+    font-size:30px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.collage .text-box p{
+    font-size: 0.95rem;
+    line-height: 1.4;
+    max-width: 90%;
+    color:white;
+}
+
+.collage .text-box p{
+    margin: 0;
+    font-size: 16px;
+}
+.album-photo {
+  margin: 20px 0;
+}
+video{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: block;
 }
 
 
 /* Container for all review cards */
-  .review {
+
+
+.review {
     width: 100%;
     padding: 20px;
     text-align: center;
@@ -352,7 +398,7 @@ form{
     text-align:start;
     flex-direction:column;
     margin-top:20px;
-    background-color: rgb(105, 102, 102);
+    background-color: rgb(46, 43, 43);
     padding: 20px; 
     border-radius: 10px; 
    
@@ -360,14 +406,14 @@ form{
 
 /* Email info */
 form h2{
-    color: black;
+    color: white;
     font-size: 25px;
     margin-bottom: 10px;
 }
 label{
     width:100%;
     font-size: 16px;
-    color:black;
+    color:white;
     margin-bottom: 5px;
 }
 input[type="text"], input[type="email"]{
@@ -401,7 +447,7 @@ button[type="submit"]:hover{
 .review-form-container p,
 .review-form-container span{
     font-size: 16px;
-    color: black;
+    color: white;
 }
 
 /* Show fewer cards on smaller screens */
