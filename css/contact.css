@@ -251,18 +251,18 @@ input, textarea{
     height:350px;
     border:0;
 }
-.location-content.social-icons{
+.address .social-icons{
     display:flex;
     justify-content:center;
     align-items:center;
     gap:30px;
     margin-top: 10px;
 }
-.social-icons i{
+.address .social-icons i{
     font-size: 20px;
     color:black;
 }
-.social-icons i:hover{
+.address .social-icons i:hover{
     color: blue;
     transition: all 0.3s ease;
 }

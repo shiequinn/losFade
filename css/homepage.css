@@ -193,6 +193,9 @@ hr{
     height:500px;
     max-width: 1200px; /* Optional: limit the maximum width of the collage */
     margin: 0 auto; /* Center the collage */
+    background-color: rgb(46, 43, 43);
+    border: 5px solid rgb(46, 43, 43);
+    border-radius: 10px;
 }
 .collage img{
     width: 100%;
@@ -274,7 +277,7 @@ video{
 
 .review-container {
   width: 100%;
-  background-color: rgb(237, 238, 239);
+  background-color: rgb(46, 43, 43);
   border-radius: 20px;
   padding: 20px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -356,13 +359,30 @@ video{
     width: 100%;
     height: 100px;
     padding: 5px;  
-    font-size: 1em;
-    color:#252121;
+    font-size: 16px;
+    font-weight: normal;
+    color:white;
+}
+.review-sliders h3{
+    width: 100%;
+    padding: 10px;  
+    font-size: 25px;
+    font-weight:bold;
+    color:white;
+}
+.review-info{
+    width: 100%;
+    padding: 5px;  
+    font-size: 16px;
+    font-weight: normal;
+    color:white;
 }
 .review-container p{
+    font-weight: normal;
     font-size: 16px;
-    color: #252121;
+    color:white;
 }
+
 
 /* Stars rating style */
 #star-rating span {
