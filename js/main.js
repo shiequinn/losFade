@@ -233,3 +233,4 @@ const albumSwiper = new Swiper('.album-photo-container', {
     clickable: true,
   },
 });
+
