@@ -196,6 +196,7 @@ hr{
     background-color: rgb(46, 43, 43);
     border: 5px solid rgb(46, 43, 43);
     border-radius: 10px;
+    padding: 10px;
 }
 .collage img{
     width: 100%;
@@ -211,9 +212,11 @@ hr{
 .collage .big {
     grid-column: span 2;
     grid-row: span 2;
+
 }
 .collage .tall {
     grid-row: span 1;
+
 }
 .collage .wide {
     grid-column: span 2;

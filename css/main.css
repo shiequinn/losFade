@@ -145,6 +145,7 @@ html,body{
     height:80px;
     border-radius: 50%;
     justify-content: center;
+    object-fit:cover;
 }
 .social-icons{
     width:100%;
