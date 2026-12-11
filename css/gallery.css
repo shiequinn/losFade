@@ -343,10 +343,6 @@ nav ul li a{
     color:white;
 }
 
-.collage .text-box p{
-    margin: 0;
-    font-size: 16px;
-}
 .album-photo {
   margin: 20px 0;
 }
@@ -397,6 +393,10 @@ nav ul li a{
     .review-card {
         flex: 0 0 100%;
         max-width: 100%;
+    }
+    .album-photo p{
+        font-size: 14px;
+        line-height: 1.4;
     }
 
 

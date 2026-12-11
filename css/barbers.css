@@ -349,6 +349,62 @@ nav ul li a{
     font-weight: normal;
 }
 
+/* Responsive for smaller screens */
+@media (max-width: 480px){
+    .barbers-section{
+        padding: 30px 0;
+    }
+    .barbers-list{
+        width:100%;
+        height:100%;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+    }
+    .barber{
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: 20px;
+    }
+    .barbers-container h2{
+        font-size: 25px;
+    }
+    .barbers-container p{
+        font-size: 14px;
+    }
+
+
+
+}
+
+@media (max-width: 425px){
+    .barbers-section{
+        padding: 30px 0;
+    }
+    .barbers-list{
+        width:100%;
+        height:100%;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+    }
+    .barber{
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: 20px;
+    }
+    .barbers-container h2{
+        font-size: 25px;
+    }
+    .barbers-container p{
+        font-size: 14px;
+    }
+
+
+
+}
+
+
 /*footer*/
 .footer{
     width:100%;

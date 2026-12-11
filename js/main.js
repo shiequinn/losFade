@@ -1,6 +1,8 @@
 let allReviews = [];
 let currentIndex = 0;
-const visibleReviews = 3;
+function getVisibleReviews() {
+  return window.innerWidth <= 768 ? 1 : 3;
+}
 
 function createReviewElement(review) {
   const card = document.createElement('article');
@@ -53,18 +55,18 @@ let autoSlideInterval;
 function updateSlide() {
     const slider = document.getElementById('review-slider');
     if (!slider) return;
-    slider.style.transform = `translateX(-${currentIndex * (100 / visibleReviews)}%)`;
+    slider.style.transform = `translateX(-${currentIndex * (100 / getVisibleReviews())}%)`;
 }
 
 function nextSlide() {
-    const maxIndex = Math.max(0, allReviews.length - visibleReviews);
+    const maxIndex = Math.max(0, allReviews.length - getVisibleReviews());
     // Loop back to 0 when reaching the last review
     currentIndex = currentIndex >= maxIndex ? 0 : currentIndex + 1;
     updateSlide();
 }
 
 function prevSlide() {
-    const maxIndex = Math.max(0, allReviews.length - visibleReviews);
+    const maxIndex = Math.max(0, allReviews.length - getVisibleReviews());
     // Loop to the end if clicking previous on the first review
     currentIndex = currentIndex <= 0 ? maxIndex : currentIndex - 1;
     updateSlide();
