@@ -222,10 +222,10 @@ if (reviewCards && prevBtn && nextBtn) {
 //for collage slide
 const albumSwiper = new Swiper('.album-photo-container', {
   loop: true,
-  speed: 600, //smooth 0.6s slide transition 
+  speed: 3000, 
   spaceBetween: 20, // space between slides
   autoplay: {
-    delay: 3000, //Auto-slides every 3 seconds 
+    delay: 8000, //Auto-slides every 3 seconds 
     disableOnInteraction: false,
   },
   pagination: {
@@ -233,4 +233,25 @@ const albumSwiper = new Swiper('.album-photo-container', {
     clickable: true,
   },
 });
+
+//for hamburger menu
+
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
+
+if(hamburger && navMenu) {
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+  });
+
+  //automatically close the nav menu when a link is clicke
+  document.querySelectorAll('.nav-item a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navMenu.classList.remove('active');
+    });
+  });
+}
+
 

@@ -57,14 +57,14 @@
             <div class="swiper-slide">
             <div class="collage">
               
-                <div class="big"><img src="images/photo5.jpg" alt="slide 5"></div>
-                <div class="tall"><img src="images/photo3.jpg" alt="slide 3"></div>
-                <div class="tall"><img src="images/photo3.jpg" alt="slide 3"></div>
-                <div class="tall"><img src="images/photo3.jpg" alt="slide 3"></div>
-                <div class="tall"><img src="images/photo2.jpg" alt="slide 2"></div>
-                <div class="tall"><img src="images/photo3.jpg" alt="slide 3"></div>
-                <div class="tall"><img src="images/photo3.jpg" alt="slide 3"></div>
-               <div class="wide text-box">
+                <div class="tall"><video src="images/gallery_vid0.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
+                <div class="tall"><video src="images/gallery_vid1.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
+                <div class="tall"><video src="images/gallery_vid2.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
+                <div class="tall"><video src="images/gallery_vid3.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
+                <div class="tall"><video src="images/gallery_vid4.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
+                <div class="tall"><video src="images/gallery_vid5.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
+                <div class="tall"><video src="images/gallery_vid6.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
+               <div class="tall text-box">
                   <h2>Haircuts collection</h2>
                   <p>Explore our diverse range of haircuts and styles.</p>
                 </div>
@@ -73,14 +73,14 @@
         <!-- slide 2: second collage-->
         <div class="swiper-slide">
             <div class="collage">
-                <div class="big"><img src="images/barbers.jpg" alt="slide 7"></div>
-                <div class="tall"><img src="images/barbers2.jpg" alt="slide 8"></div>
-                <div class="tall"><img src="images/barbers2.jpg" alt="slide 8"></div>
-                <div class="tall"><img src="images/barbers2.jpg" alt="slide 8"></div>
-                <div class="tall"><img src="images/barbers2.jpg" alt="slide 8"></div>
-                <div class="tall"><img src="images/barbers2.jpg" alt="slide 8"></div>
-                <div class="tall"><img src="images/barbers2.jpg" alt="slide 8"></div>
-             <div class="wide text-box">
+                <div class="tall"><img src="images/gallery1.jpg" alt="slide 7"></div>
+                <div class="tall"><img src="images/gallery2.jpg" alt="slide 8"></div>
+                <div class="tall"><img src="images/gallery3.jpg" alt="slide 8"></div>
+                <div class="tall"><img src="images/gallery4.jpg" alt="slide 8"></div>
+                <div class="tall"><img src="images/gallery5.JPEG" alt="slide 8"></div>
+                <div class="tall"><img src="images/gallery6.JPEG" alt="slide 8"></div>
+                <div class="tall"><img src="images/gallery7.JPEG" alt="slide 8"></div>
+             <div class="tall text-box">
                   <h2>Barbers at Work</h2>
                   <p>Our skilled barbers in action, delivering top-notch haircuts.</p>
                 </div>
@@ -88,18 +88,37 @@
         </div>
         <div class="swiper-slide">
             <div class="collage">
-            <div class="big"><img src="images/barbers.jpg" alt="slide 7"></div>
-            <div class="tall"><img src="images/barbers2.jpg" alt="slide 8"></div>
-             <div class="tall"><img src="images/photo6.jpg" alt="slide 6"></div>
-             <div class="tall"><img src="images/photo6.jpg" alt="slide 6"></div>
-             <div class="tall"><img src="images/photo6.jpg" alt="slide 6"></div>
-             <div class="tall"><img src="images/photo6.jpg" alt="slide 6"></div>
-                <div class="tall"><img src="images/photo6.jpg" alt="slide 6"></div>
-                <div class="wide text-box">
+            <div class="tall"><img src="images/customer1.jpg" alt="slide 7"></div>
+            <div class="tall"><img src="images/customer2.jpg" alt="slide 8"></div>
+             <div class="tall"><img src="images/customer3.jpg" alt="slide 6"></div>
+             <div class="tall"><img src="images/customer4.jpg" alt="slide 6"></div>
+             <div class="tall"><img src="images/customer5.jpg" alt="slide 6"></div>
+             <div class="tall"><img src="images/customer6.jpg" alt="slide 6"></div>
+            <div class="tall"><img src="images/customer7.jpg" alt="slide 6"></div>
+            <div class="tall text-box">
                   <h2>Our customers</h2>
                   <p>Our happy customers showing off their fresh fades and styles.</p>
                 </div>
             </div>
+        </div>
+        <div class="swiper-slide">
+            <div class="collage">
+                <div class="tall"><video src="images/shop_video.mp4" autoplay muted loop></video></div>
+                <div class="tall"><video src="images/shop2_video.mp4" autoplay muted loop></video></div>
+                <div class="tall"><img src="images/image2.jpg" alt="slide 10"></div>
+                <div class="tall"><img src="images/image3.jpg" alt="slide 11"></div>
+                <div class="tall"><img src="images/image4.jpg" alt="slide 12"></div>
+                <div class="tall"><img src="images/image5.jpg" alt="slide 13"></div>
+                <div class="tall"><img src="images/image6.jpg" alt="slide 14"></div>
+
+                <div class="tall text-box">
+                  <h2>our shop</h2>
+                  <p>Take a look inside our barbershop and see our stylish setup.</p>
+                </div>
+            </div>
+
+
+
         </div>
 </div>
         <!-- Add Swiper pagination if needed -->
@@ -124,6 +143,27 @@
 <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
 
 <script>
+//for hamburger menu
+
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
+
+if(hamburger && navMenu) {
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+  });
+
+  //automatically close the nav menu when a link is clicke
+  document.querySelectorAll('.nav-item a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navMenu.classList.remove('active');
+    });
+  });
+}
+
+//for gallery
 const albumSwiper = new Swiper('.album-photo-container', {
   loop: true,
   speed: 600, //smooth 0.6s slide transition 
@@ -137,6 +177,7 @@ const albumSwiper = new Swiper('.album-photo-container', {
     clickable: true,
   },
 });
+
 
 </script>
 </body>
