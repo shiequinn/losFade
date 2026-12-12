@@ -189,10 +189,11 @@ html,body{
 
   
 }
-.homepage-link h2{
-    font-size: 18px;
-    margin-bottom: 5px;
-    text-decoration: underline;
+.homepage-link p{
+    font-size: 14px;
+    font-weight: normal;
+    color:blue;
+
 }
 .logo img{
     width:100%;
