@@ -52,11 +52,15 @@
     <div class="album-photo">
         <h2>Los Fade Gallery</h2>
         <p>Check out our latest photos and moments from the barber shop.</p>
-   <div class="swiper album-photo-container">
-        <div class="swiper-wrapper album-photo-wrapper">
-            <div class="swiper-slide">
+   <div class=" album-photo-container">
+        <div class="album-photo-wrapper">
+            <div class="album-item">
             <div class="collage">
-              
+                <div class="tall text-box">
+                  <h2>Haircuts collection</h2>
+                  <p>Explore our diverse range of haircuts and styles.</p>
+                </div>
+                <div class="gallery-items">
                 <div class="tall"><video src="images/gallery_vid0.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
                 <div class="tall"><video src="images/gallery_vid1.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
                 <div class="tall"><video src="images/gallery_vid2.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
@@ -64,15 +68,18 @@
                 <div class="tall"><video src="images/gallery_vid4.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
                 <div class="tall"><video src="images/gallery_vid5.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
                 <div class="tall"><video src="images/gallery_vid6.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
-               <div class="tall text-box">
-                  <h2>Haircuts collection</h2>
-                  <p>Explore our diverse range of haircuts and styles.</p>
-                </div>
+                <div class="tall"><video src="images/gallery_vid0.mp4" type="video/mp4" autoplay loop muted playsinline alt="slide 1" controls></video></div>
+            </div>
             </div>
         </div>
         <!-- slide 2: second collage-->
-        <div class="swiper-slide">
+        <div class="album-item">
             <div class="collage">
+                  <div class="tall text-box">
+                  <h2>Barbers at Work</h2>
+                  <p>Our skilled barbers in action, delivering top-notch haircuts.</p>
+                </div>
+                <div class="gallery-items">       
                 <div class="tall"><img src="images/gallery1.jpg" alt="slide 1"></div>
                 <div class="tall"><img src="images/gallery2.jpg" alt="slide 2"></div>
                 <div class="tall"><img src="images/gallery3.jpg" alt="slide 3"></div>
@@ -80,15 +87,16 @@
                 <div class="tall"><img src="images/gallery5.jpg" alt="slide 5"></div>
                 <div class="tall"><img src="images/gallery6.jpg" alt="slide 6"></div>
                 <div class="tall"><img src="images/gallery7.jpg" alt="slide 7"></div>
-                
-             <div class="tall text-box">
-                  <h2>Barbers at Work</h2>
-                  <p>Our skilled barbers in action, delivering top-notch haircuts.</p>
                 </div>
             </div>
-        </div>
-        <div class="swiper-slide">
+          </div>
+          <div class="album-item">
             <div class="collage">
+                <div class="tall text-box">
+                  <h2>Our customers</h2>
+                  <p>Our happy customers showing off their fresh fades and styles.</p>
+                </div>
+            <div class="gallery-items">  
             <div class="tall"><img src="images/customer1.jpg" alt="slide 1"></div>
             <div class="tall"><img src="images/customer2.jpg" alt="slide 2"></div>
              <div class="tall"><img src="images/customer3.jpg" alt="slide 3"></div>
@@ -96,14 +104,16 @@
              <div class="tall"><img src="images/customer5.jpg" alt="slide 5"></div>
              <div class="tall"><img src="images/customer6.jpg" alt="slide 6"></div>
             <div class="tall"><img src="images/customer7.jpg" alt="slide 7"></div>
-            <div class="tall text-box">
-                  <h2>Our customers</h2>
-                  <p>Our happy customers showing off their fresh fades and styles.</p>
-                </div>
-            </div>
-        </div>
-        <div class="swiper-slide">
+           </div>
+          </div>
+          </div>
+        <div class="album-item">
             <div class="collage">
+            <div class="tall text-box">
+                  <h2>our shop</h2>
+                  <p>Take a look inside our barbershop and see our stylish setup.</p>
+                </div>
+                <div class="gallery-items">
                 <div class="tall"><img src="images/image0.jpg" alt="slide 1"></div>
                 <div class="tall"><img src="images/image1.jpg" alt="slide 2"></div>
                 <div class="tall"><img src="images/image2.jpg" alt="slide 3"></div>
@@ -111,21 +121,21 @@
                 <div class="tall"><img src="images/image4.jpg" alt="slide 5"></div>
                 <div class="tall"><img src="images/image5.JPEG" alt="slide 6"></div>
                 <div class="tall"><img src="images/image6.jpg" alt="slide 7"></div>
-
-                <div class="tall text-box">
-                  <h2>our shop</h2>
-                  <p>Take a look inside our barbershop and see our stylish setup.</p>
-                </div>
             </div>
-
-
-
+            </div>
         </div>
 </div>
-        <!-- Add Swiper pagination if needed -->
-        <div class="swiper-pagination"></div>
-        </div>
-    </div>
+</div>
+</div>
+
+<!--album,pop-up modal!-->
+<div class="gallery-modal" id="galleryModal">
+  <div class="gallery-modal-content">
+    <span class="close-modal" id="closeGalleryModal">&times;</span>
+    <h2 id="modalAlbumTitle"></h2>
+    <div class="modal-collage" id="modalCollage"></div>
+  </div>
+</div>
          
 <!-- Footer Section -->
 
@@ -165,19 +175,34 @@ if(hamburger && navMenu) {
 }
 
 //for gallery
-const albumSwiper = new Swiper('.album-photo-container', {
-  loop: true,
-  speed: 600, //smooth 0.6s slide transition 
-  spaceBetween: 20, // space between slides
-  autoplay: {
-    delay: 3000, //Auto-slides every 3 seconds 
-    disableOnInteraction: false,
-  },
-  pagination: {
-    el: '.swiper-pagination',
-    clickable: true,
-  },
-});
+const modal = document.getElementById('galleryModal');
+const modalTitle = document.getElementById('modalAlbumTitle');
+const modalCollage = document.getElementById('modalCollage');
+const closeBtn = document.getElementById('closeGalleryModal');
+
+document.querySelectorAll('.text-box').forEach(box => {
+    box.addEventListener('click', () => {
+      const collage = box.closest('.collage');
+      const title = box.querySelector('h2').textContent;
+      const items = collage.querySelector('.gallery-items');
+
+      modalTitle.textContent = title;
+      modalCollage.innerHTML = items.innerHTML;
+      modal.classList.add('active');
+    });
+  });
+  closeBtn.addEventListener('click', () => {
+    modal.classList.remove('active');
+    modalCollage.innerHTML = '';
+  });
+
+  modal.addEventListener('click', (e) => {
+    if(e.target === modal) {
+      modal.classList.remove('active');
+      modalCollage.innerHTML = '';
+    }
+  });
+
 
 
 </script>
