@@ -261,10 +261,12 @@ nav ul li a{
   
 }
 .services-section h1{
-    font-size: 35px;
-    margin-bottom: 20px;
-    color:black;
-    padding:10px;
+     font-size: 35px;
+     margin-top: 30px;
+    margin-bottom: 30px;
+    padding: 10px;
+    color: black;   
+    font-weight: bolder;
 }
 
 .services-section p{

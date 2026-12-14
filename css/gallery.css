@@ -257,10 +257,13 @@ nav ul li a{
     flex-direction: column;
     align-items: center;
 }
-.album-photo h2 {
-    font-size: 32px;
-    margin-bottom: 10px;
-    color: black;
+.album-photo h1 {
+    font-size: 35px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    padding: 10px;
+    color: black;   
+    font-weight: bolder;
 }
 
 .album-photo p {

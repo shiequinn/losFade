@@ -259,6 +259,13 @@ nav ul li a{
     background-color: rgb(240, 240, 240);
     padding: 50px 0;
 }
+.barbers-section h1{
+    font-size: 35px;
+    margin-bottom: 30px;
+    padding: 10px;
+    color: black;   
+    font-weight: bolder;
+}
 .barbers-section h2{
     font-size: 35px;
     margin-bottom: 20px;

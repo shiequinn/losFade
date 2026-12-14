@@ -263,6 +263,13 @@ nav ul li a{
     padding: 20px;
     margin-top: 20px;
 }
+.contact-section h1{
+    font-size: 35px;
+    margin-bottom: 30px;
+    padding: 10px;
+    color: black;   
+    font-weight: bolder;
+}
 .contact-section h2{
     font-size: 24px;
     margin-bottom: 10px;

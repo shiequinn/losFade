@@ -269,6 +269,10 @@ nav ul li a{
     font-weight: bolder;
 
 }
+.products-section p{
+    font-size: 18px;
+    color:black;
+}
 .products-container{
     width:100%;
     display:flex;
