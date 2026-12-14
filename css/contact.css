@@ -155,6 +155,7 @@ nav ul li a{
 
 }
 /* media query*/
+
 @media (max-width: 480px){
       .nav-container{
         display:flex;
@@ -190,18 +191,18 @@ nav ul li a{
         text-align: center;
         background-color: #1f1f1f;
         transition: 0.3s ease;
-        padding: 10px 0;
+        padding: 20px 0;
         z-index:1000;
     }
     .nav-menu.active {
         left: 0;
     }
     .nav-item{
-        margin: 15px 0;
+        margin: 10px 0;
     }
 }
 @media (max-width: 425px) {
-    .nav-container{
+      .nav-container{
         display:flex;
         justify-content:flex-end; 
         align-items: center;
@@ -235,20 +236,19 @@ nav ul li a{
         text-align: center;
         background-color: #1f1f1f;
         transition: 0.3s ease;
-        padding: 10px 0;
+        padding: 20px 0;
         z-index:1000;
+        gap:10px;
     }
     .nav-menu.active {
         left: 0;
     }
     .nav-item{
-        margin: 15px 0;
+        margin: 10px 0;
     }
 }
-@media (max-width: 360px){
 
 
-}
 
 /* Contact Section */
 
