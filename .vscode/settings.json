@@ -13,6 +13,25 @@
             "name": "MarlonBarberShop",
             "username": "avnadmin",
             "database": "my_second_project_marlonBarbershop"
+        },
+        {
+            "pgOptions": {
+                "ssl": {
+                    "rejectUnauthorized": false
+                }
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "pg-297d44df-shiequinn0601-6897.c.aivencloud.com",
+            "port": 15191,
+            "askForPassword": true,
+            "sshOptions": {
+                "port": 22
+            },
+            "driver": "PostgreSQL",
+            "name": "aiven postgreSQL",
+            "username": "avnadmin",
+            "database": "defaultdb"
         }
     ]
 }
