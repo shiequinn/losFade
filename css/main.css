@@ -192,7 +192,8 @@ html,body{
 .homepage-link p{
     font-size: 16px;
     font-weight: normal;
-    color:blue;
+    color:white;
+    text-decoration:underline
 
 }
 .logo img{
@@ -201,7 +202,7 @@ html,body{
     display: flex;
     justify-content: center;    
     align-items: center;
-    
+
 }
 .logo img:hover{
    border-width: 5px 5px 5px 5px;
