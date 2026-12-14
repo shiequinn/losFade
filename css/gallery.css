@@ -398,11 +398,11 @@ nav ul li a{
 
 
 .collage .text-box h2{
-    font-size:20px;
+    font-size:18px;
     margin-bottom: 8px;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color:blue;
+    color:black;
     background-color: white;
     text-decoration: underline;
     padding: 5px;
@@ -414,6 +414,7 @@ nav ul li a{
     max-width: 90%;
     color:black;
     background-color: white;
+    font-weight: normal;
     padding:5px;
     border-radius: 8px;
 }
