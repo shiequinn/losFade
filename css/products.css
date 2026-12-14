@@ -303,6 +303,12 @@ nav ul li a{
     border-radius: 10px 10px 0 0;
     object-fit:fill;
     cursor: pointer;
+    filter: brightness(1); 
+    transition: filter 0.3s ease;
+}
+.product-item img:hover{
+    filter: brightness(1.5); 
+    transition: filter 0.3s ease;
 }
 .product-item h3{
     font-size: 20px;
